@@ -1,0 +1,462 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0a0d0f;
+  --surface:#0f1418;
+  --card:#13191e;
+  --border:#1e2d24;
+  --green:#00ff88;
+  --green2:#00cc6a;
+  --dim:#4a6352;
+  --text:#c8e6d3;
+  --muted:#5a7a65;
+  --mono:'Share Tech Mono',monospace;
+  --sans:'Syne',sans-serif;
+}
+
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;overflow-x:hidden;}
+
+/* scanline overlay */
+body::before{
+  content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,136,0.015) 2px,rgba(0,255,136,0.015) 4px);
+  pointer-events:none;z-index:999;
+}
+
+.portfolio{max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem;}
+
+/* TOP BAR */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:2.5rem;
+  animation:fadedown .6s ease both;
+}
+.logo{font-family:var(--mono);font-size:13px;color:var(--green);letter-spacing:.12em;}
+.status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted);}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+
+/* HERO */
+.hero{margin-bottom:3rem;animation:fadedown .6s .1s ease both;opacity:0;}
+.hero-label{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.15em;margin-bottom:.75rem;}
+.hero h1{font-family:var(--sans);font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.05;color:#fff;margin-bottom:.5rem;}
+.hero h1 span{color:var(--green);}
+.hero-sub{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:1.5rem;line-height:1.8;}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{font-family:var(--mono);font-size:11px;border:1px solid var(--border);color:var(--muted);padding:4px 12px;border-radius:2px;letter-spacing:.05em;}
+.tag.active{border-color:var(--green);color:var(--green);}
+
+/* CONTACT ROW */
+.contact-row{
+  display:flex;flex-wrap:wrap;gap:0;
+  border:1px solid var(--border);border-radius:4px;
+  margin-bottom:2.5rem;overflow:hidden;
+  animation:fadedown .6s .2s ease both;opacity:0;
+}
+.contact-item{
+  flex:1;min-width:160px;padding:12px 16px;
+  border-right:1px solid var(--border);
+  font-family:var(--mono);font-size:11px;
+}
+.contact-item:last-child{border-right:none;}
+.contact-item .ci-label{color:var(--muted);margin-bottom:4px;font-size:10px;letter-spacing:.1em;}
+.contact-item .ci-val{color:var(--text);word-break:break-all;}
+.contact-item .ci-val a{color:var(--green);text-decoration:none;}
+
+/* SECTION */
+.section{margin-bottom:2.5rem;animation:fadeup .6s ease both;opacity:0;}
+.section:nth-child(5){animation-delay:.1s}
+.section:nth-child(6){animation-delay:.2s}
+.section:nth-child(7){animation-delay:.3s}
+.section:nth-child(8){animation-delay:.4s}
+.section:nth-child(9){animation-delay:.5s}
+
+.sec-header{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:1rem;
+  border-bottom:1px solid var(--border);padding-bottom:.6rem;
+}
+.sec-num{font-family:var(--mono);font-size:10px;color:var(--dim);}
+.sec-title{font-family:var(--mono);font-size:11px;color:var(--green);letter-spacing:.12em;}
+
+/* ABOUT CARD */
+.about-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:1.25rem;font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--text);
+  position:relative;overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);
+}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+.skill-block{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:12px 14px;
+}
+.skill-block-title{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.1em;margin-bottom:8px;}
+.skill-pills{display:flex;flex-wrap:wrap;gap:5px;}
+.pill{
+  font-family:var(--mono);font-size:10px;background:rgba(0,255,136,.07);
+  border:1px solid rgba(0,255,136,.2);color:var(--text);
+  padding:3px 8px;border-radius:2px;
+}
+
+/* EXPERIENCE */
+.exp-block{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:1.25rem;position:relative;overflow:hidden;
+}
+.exp-block::after{
+  content:'';position:absolute;right:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--green),transparent);
+}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:.6rem;}
+.exp-role{font-family:var(--sans);font-weight:700;font-size:14px;color:#fff;}
+.exp-badge{font-family:var(--mono);font-size:10px;background:rgba(0,255,136,.12);color:var(--green);border:1px solid rgba(0,255,136,.3);padding:3px 10px;border-radius:2px;white-space:nowrap;}
+.exp-org{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:.4rem;}
+.exp-date{font-family:var(--mono);font-size:10px;color:var(--dim);margin-bottom:.8rem;}
+.exp-list{list-style:none;padding:0;}
+.exp-list li{
+  font-family:var(--mono);font-size:11px;color:var(--text);line-height:1.8;
+  padding-left:16px;position:relative;
+}
+.exp-list li::before{content:'>';color:var(--green);position:absolute;left:0;}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+.cert-card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;
+}
+.cert-icon{
+  width:32px;height:32px;flex-shrink:0;border-radius:3px;
+  background:rgba(0,255,136,.08);border:1px solid rgba(0,255,136,.2);
+  display:flex;align-items:center;justify-content:center;
+}
+.cert-name{font-family:var(--mono);font-size:10px;color:var(--text);line-height:1.6;}
+.cert-issuer{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px;}
+
+/* EDU */
+.edu-block{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;
+  padding:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+}
+.edu-deg{font-family:var(--sans);font-weight:700;font-size:13px;color:#fff;}
+.edu-school{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;}
+.edu-year{font-family:var(--mono);font-size:10px;color:var(--green);border:1px solid rgba(0,255,136,.3);padding:4px 10px;border-radius:2px;}
+
+/* RESUME UPLOAD */
+.resume-zone{
+  border:1px dashed rgba(0,255,136,.3);border-radius:4px;
+  padding:1.5rem;text-align:center;cursor:pointer;
+  background:rgba(0,255,136,.03);transition:all .2s;
+}
+.resume-zone:hover{border-color:var(--green);background:rgba(0,255,136,.07);}
+.resume-zone svg{margin-bottom:8px;opacity:.6;}
+.resume-zone p{font-family:var(--mono);font-size:12px;color:var(--muted);}
+.resume-zone p strong{color:var(--green);}
+
+.uploaded-file{
+  display:none;
+  background:var(--card);border:1px solid rgba(0,255,136,.25);border-radius:4px;
+  padding:12px 16px;align-items:center;gap:12px;
+}
+.uf-icon{width:36px;height:36px;border-radius:3px;background:rgba(0,255,136,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.uf-info{flex:1;min-width:0;}
+.uf-name{font-family:var(--mono);font-size:12px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.uf-meta{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:3px;}
+.uf-remove{font-family:var(--mono);font-size:10px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:2px;padding:4px 10px;cursor:pointer;}
+.uf-remove:hover{color:var(--green);border-color:var(--green);}
+
+/* FOOTER */
+.footer{
+  border-top:1px solid var(--border);padding-top:1.25rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  font-family:var(--mono);font-size:10px;color:var(--dim);
+}
+
+/* ANIMATIONS */
+@keyframes fadedown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+
+<div class="portfolio">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="logo">// PORTFOLIO.EXE</div>
+    <div class="status">
+      <div class="dot"></div>
+      OPEN TO WORK · VAPT ANALYST
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">// SUBJECT IDENTIFIED</div>
+    <h1>Palle Sai<br><span>Ashish Kumar</span></h1>
+    <div class="hero-sub">
+      VAPT Analyst &nbsp;·&nbsp; Ethical Hacker &nbsp;·&nbsp; OWASP Top 10 &nbsp;·&nbsp; Bug Hunter<br>
+      Hyderabad, Telangana, India
+    </div>
+    <div class="hero-tags">
+      <span class="tag active">Burp Suite</span>
+      <span class="tag active">Nmap</span>
+      <span class="tag active">Wireshark</span>
+      <span class="tag">Metasploit</span>
+      <span class="tag">Gobuster</span>
+      <span class="tag">Nessus</span>
+      <span class="tag">OpenVAS</span>
+      <span class="tag">Sublist3r</span>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-row">
+    <div class="contact-item">
+      <div class="ci-label">// PHONE</div>
+      <div class="ci-val">+91 86397 17436</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">// EMAIL</div>
+      <div class="ci-val">palleashish2000@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="ci-label">// LINKEDIN</div>
+      <div class="ci-val"><a href="https://linkedin.com/in/sai-269965338" target="_blank">sai-269965338</a></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">01</span>
+      <span class="sec-title">ABOUT</span>
+    </div>
+    <div class="about-card">
+      Information Security Associate with hands-on experience in Web and Network Vulnerability Assessment & Penetration Testing (VAPT). Skilled in identifying, validating, and reporting security vulnerabilities aligned with OWASP Top 10. Strong experience in manual testing, security tools, and professional report writing with clear remediation guidance.<br><br>
+      Actively seeking opportunities as a VAPT Analyst / Junior Penetration Tester to contribute to real-world security assessments and continuous security improvement.
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">02</span>
+      <span class="sec-title">CORE SKILLS</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-block-title">WEB SECURITY</div>
+        <div class="skill-pills">
+          <span class="pill">OWASP Top 10</span>
+          <span class="pill">XSS</span>
+          <span class="pill">SQLi</span>
+          <span class="pill">IDOR</span>
+          <span class="pill">CSRF</span>
+          <span class="pill">Auth Testing</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">NETWORK & RECON</div>
+        <div class="skill-pills">
+          <span class="pill">Port Scanning</span>
+          <span class="pill">Subdomain Enum</span>
+          <span class="pill">Dir Bruteforce</span>
+          <span class="pill">Traffic Analysis</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">TOOLS</div>
+        <div class="skill-pills">
+          <span class="pill">Burp Suite</span>
+          <span class="pill">Nmap</span>
+          <span class="pill">Wireshark</span>
+          <span class="pill">Metasploit</span>
+          <span class="pill">Nessus</span>
+          <span class="pill">OWASP ZAP</span>
+          <span class="pill">Gobuster</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">REPORTING</div>
+        <div class="skill-pills">
+          <span class="pill">VAPT Reports</span>
+          <span class="pill">PoC Writing</span>
+          <span class="pill">Risk Rating</span>
+          <span class="pill">Remediation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">03</span>
+      <span class="sec-title">EXPERIENCE</span>
+    </div>
+    <div class="exp-block">
+      <div class="exp-top">
+        <div>
+          <div class="exp-role">Information Security Associate</div>
+          <div class="exp-org">KLEAP Institute of Information Security™ (KIIS) · Hyderabad</div>
+          <div class="exp-date">November 2024 – Present &nbsp;·&nbsp; 1 yr 6 mo</div>
+        </div>
+        <span class="exp-badge">ACTIVE</span>
+      </div>
+      <ul class="exp-list">
+        <li>Scan and enumerate targets using Nmap, Nessus, OpenVAS and manual techniques to pinpoint potential weaknesses</li>
+        <li>Execute simulated attacks with Metasploit and Burp Suite to validate exploitability and map real-world attack paths</li>
+        <li>Leverage Wireshark for traffic analysis; craft custom scripts for advanced testing</li>
+        <li>Identified Stored/Reflected XSS, IDOR, SQL Injection, CSRF, and authentication weaknesses</li>
+        <li>Recommended HttpOnly, Secure, and SameSite cookie flags after discovering insecure session configs</li>
+        <li>Produced clear, prioritized VAPT reports with risk assessment and concrete mitigation steps</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">04</span>
+      <span class="sec-title">CERTIFICATIONS</span>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00ff88" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Information Security Certified Consultant</div>
+          <div class="cert-issuer">KIIS</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00ff88" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Introduction to Cybersecurity</div>
+          <div class="cert-issuer">Cisco</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00ff88" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Foundation Level Threat Intelligence Analyst</div>
+          <div class="cert-issuer">SOC Member</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#00ff88" stroke-width="1.2"/><path d="M5 8l2 2 4-4" stroke="#00ff88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="cert-name">Network Security</div>
+          <div class="cert-issuer">Cisco</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">05</span>
+      <span class="sec-title">EDUCATION</span>
+    </div>
+    <div class="edu-block">
+      <div>
+        <div class="edu-deg">B.Tech – Computer Science & Engineering</div>
+        <div class="edu-school">Trinity College of Engineering & Technology</div>
+      </div>
+      <div class="edu-year">2021 – 2024</div>
+    </div>
+  </div>
+
+  <!-- RESUME UPLOAD -->
+  <div class="section">
+    <div class="sec-header">
+      <span class="sec-num">06</span>
+      <span class="sec-title">RESUME</span>
+    </div>
+
+    <div class="resume-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 4v12M8 10l4-6 4 6" stroke="#00ff88" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke="#00ff88" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <p><strong>Click to upload resume</strong> · PDF or DOCX · max 5MB</p>
+      <input type="file" id="file-input" accept=".pdf,.docx" style="display:none" onchange="handleUpload(this)">
+    </div>
+
+    <div class="uploaded-file" id="uploaded-file">
+      <div class="uf-icon">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="10" height="14" rx="1.5" fill="rgba(0,255,136,0.15)" stroke="#00ff88" stroke-width=".8"/><path d="M5 6h6M5 9h4" stroke="#00ff88" stroke-width=".8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="uf-info">
+        <div class="uf-name" id="uf-name">Profile.pdf</div>
+        <div class="uf-meta" id="uf-meta">Uploaded · ready to share</div>
+      </div>
+      <button class="uf-remove" onclick="removeFile()">REMOVE</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>PALLE SAI ASHISH KUMAR · VAPT ANALYST</span>
+    <span id="ts"></span>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('load', function(){
+    document.getElementById('drop-zone').style.display = 'none';
+    var uf = document.getElementById('uploaded-file');
+    uf.style.display = 'flex';
+
+    var ts = document.getElementById('ts');
+    var d = new Date();
+    ts.textContent = 'LAST SYNC · ' + d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+  });
+
+  function handleUpload(input){
+    var file = input.files[0];
+    if(!file) return;
+    document.getElementById('drop-zone').style.display = 'none';
+    var uf = document.getElementById('uploaded-file');
+    uf.style.display = 'flex';
+    document.getElementById('uf-name').textContent = file.name;
+    document.getElementById('uf-meta').textContent = (file.size/1024).toFixed(0)+' KB · uploaded';
+  }
+
+  function removeFile(){
+    document.getElementById('uploaded-file').style.display = 'none';
+    document.getElementById('drop-zone').style.display = 'block';
+    document.getElementById('file-input').value = '';
+  }
+
+  var dz = document.getElementById('drop-zone');
+  dz.addEventListener('dragover', function(e){e.preventDefault();dz.style.borderColor='#00ff88';});
+  dz.addEventListener('dragleave', function(){dz.style.borderColor='rgba(0,255,136,.3)';});
+  dz.addEventListener('drop', function(e){
+    e.preventDefault();
+    var file = e.dataTransfer.files[0];
+    if(!file) return;
+    dz.style.display = 'none';
+    var uf = document.getElementById('uploaded-file');
+    uf.style.display = 'flex';
+    document.getElementById('uf-name').textContent = file.name;
+    document.getElementById('uf-meta').textContent = (file.size/1024).toFixed(0)+' KB · uploaded';
+  });
+</script>
